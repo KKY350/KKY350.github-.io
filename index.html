@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>可可云链 宣传</title>
+<style>
+:root{--blue:#5b7cfa;--purple:#9a5cf6}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#07080c;overflow:hidden}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;
+ background:radial-gradient(circle at 18% 12%,#17203c 0%,#0a0c13 55%),#07080c;
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;user-select:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;pointer-events:none}
+.o1{width:52vw;height:52vw;left:-14vw;top:-14vw;background:#3b5bff;animation:float 10s ease-in-out infinite alternate}
+.o2{width:44vw;height:44vw;right:-12vw;bottom:-16vw;background:#8a3bff;animation:float 12s ease-in-out infinite alternate-reverse}
+@keyframes float{from{transform:translateY(-3vh)}to{transform:translateY(3vh)}}
+.wrap{position:relative;width:88%;max-width:640px;height:64vh;display:flex;align-items:center;justify-content:center}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ opacity:0;transform:translateY(26px) scale(.98);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.scene.on{opacity:1;transform:none;pointer-events:auto}
+h1{font-size:clamp(30px,7vw,60px);letter-spacing:3px;font-weight:800;
+ background:linear-gradient(100deg,#7aa2ff,#c9a1ff 60%,#7aa2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(22px,4.6vw,38px);font-weight:800;letter-spacing:1px}
+p{margin-top:14px;font-size:clamp(13px,2.5vw,18px);color:#98a0b6;line-height:1.8}
+.badge{width:112px;height:112px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:52px;
+ background:linear-gradient(140deg,var(--blue),var(--purple));box-shadow:0 0 60px rgba(90,110,255,.5);margin-bottom:20px;animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 36px rgba(90,110,255,.35)}to{box-shadow:0 0 90px rgba(140,80,255,.7)}}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+.chip{padding:7px 14px;border:1px solid #2e3448;border-radius:999px;font-size:clamp(11px,2.1vw,15px);color:#c2c9dd;background:#111420}
+.row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.btn{border:0;border-radius:14px;font-size:clamp(14px,2.6vw,17px);font-weight:700;color:#fff;padding:0 22px;height:50px;
+ cursor:pointer;transition:transform .15s ease,opacity .15s ease}
+.btn:active{transform:scale(.96);opacity:.9}
+.btn:hover{transform:translateY(-2px)}
+.go{background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 8px 30px rgba(90,110,255,.35)}
+.ghost{background:#181b26;border:1px solid #333a4e;color:#cfd4e2;font-weight:600}
+.url{margin-top:16px;font-size:clamp(11px,2vw,14px);color:#7aa2ff;word-break:break-all;
+ background:#0f1320;border:1px solid #232b44;border-radius:12px;padding:10px 14px;max-width:100%}
+.hint{position:absolute;bottom:16vh;left:0;right:0;text-align:center;font-size:12px;color:#5f6474;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:.9}}
+.bar{position:absolute;bottom:9vh;left:8%;right:8%;height:4px;background:#171a24;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .45s ease}
+.dots{position:absolute;bottom:4vh;left:0;right:0;display:flex;justify-content:center;gap:9px}
+.dot{width:8px;height:8px;border-radius:50%;background:#252a38;transition:.25s;cursor:pointer}
+.dot:hover{background:#3a4258}
+.dot.on{background:var(--blue);box-shadow:0 0 12px var(--blue);width:22px;border-radius:99px}
+.top{position:absolute;top:18px;right:18px;display:flex;gap:8px}
+.mini{background:#151824;border:1px solid #2b3245;color:#9aa3ba;border-radius:99px;font-size:12px;padding:7px 14px;cursor:pointer;transition:.2s}
+.mini:hover{color:#fff;border-color:#3d4a6b}
+.toast{position:fixed;left:50%;bottom:14vh;transform:translateX(-50%) translateY(10px);background:#232a3d;color:#dfe5f5;
+ font-size:13px;padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="orb o1"></div><div class="orb o2"></div>
+
+  <div class="top">
+    <div class="mini" onclick="event.stopPropagation();replay()">重播</div>
+    <div class="mini" onclick="event.stopPropagation();next()">下一幕</div>
+  </div>
+
+  <div class="wrap" id="wrap">
+    <div class="scene">
+      <h2>分享链接，一键解析</h2>
+      <p>粘贴链接，立刻出结果</p>
+    </div>
+    <div class="scene">
+      <h2>文件列表直下</h2>
+      <p>不用转存，选中就下</p>
+    </div>
+    <div class="scene">
+      <h2>多线程高速下载</h2>
+      <p>线程拉满，速度起飞</p>
+    </div>
+    <div class="scene">
+      <h2>后台下载 · 断点续传</h2>
+      <p>锁屏不中断，断开能继续</p>
+    </div>
+    <div class="scene">
+      <h2>主流网盘全支持</h2>
+      <div class="chips">
+        <span class="chip">夸克</span><span class="chip">UC</span><span class="chip">迅雷</span>
+        <span class="chip">百度</span><span class="chip">139</span><span class="chip">123</span><span class="chip">115</span>
+      </div>
+    </div>
+    <div class="scene">
+      <h2>免费 · 无广告</h2>
+      <p>干净纯粹，专注下载</p>
+    </div>
+    <div class="scene">
+      <div class="badge">⬇</div>
+      <h1>可可云链</h1>
+      <p>让分享触手可及</p>
+      <div class="row">
+        <button class="btn go" onclick="event.stopPropagation();openGet()">立即获取</button>
+        <button class="btn ghost" onclick="event.stopPropagation();copyLink()">复制链接</button>
+      </div>
+      <div class="url">https://v.v8l.cn/s/J4YFJKq</div>
+    </div>
+  </div>
+
+  <div class="hint" id="hint">点击任意位置继续</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="dots" id="dots"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var LINK="https://v.v8l.cn/s/J4YFJKq";
+var scenes=[].slice.call(document.querySelectorAll(".scene"));
+var dots=document.getElementById("dots");
+var bar=document.getElementById("bar");
+var hint=document.getElementById("hint");
+var idx=0,timer=null,DUR=6000;
+
+scenes.forEach(function(_,i){
+  var d=document.createElement("div");
+  d.className="dot";
+  d.onclick=function(e){e.stopPropagation();go(i)};
+  dots.appendChild(d);
+});
+
+function go(i){
+  if(i<0)i=0; if(i>=scenes.length)i=scenes.length-1;
+  idx=i;
+  scenes.forEach(function(s,k){s.className="scene"+(k===idx?" on":"")});
+  [].slice.call(dots.children).forEach(function(d,k){d.className="dot"+(k===idx?" on":"")});
+  bar.style.width=((idx+1)/scenes.length*100)+"%";
+  hint.style.display=idx===scenes.length-1?"none":"block";
+}
+
+function next(){
+  if(idx>=scenes.length-1){stop();return}
+  go(idx+1);
+}
+
+function stop(){
+  if(timer){clearInterval(timer);timer=null}
+}
+
+function play(){
+  stop();
+  timer=setInterval(function(){
+    if(idx>=scenes.length-1){stop();return}
+    go(idx+1);
+  },DUR);
+}
+
+function replay(){
+  go(0); play();
+}
+
+function toast(t){
+  var el=document.getElementById("toast");
+  el.textContent=t; el.className="toast on";
+  clearTimeout(el._t);
+  el._t=setTimeout(function(){el.className="toast"},1600);
+}
+
+function openGet(){
+  try{window.open(LINK,"_blank");return}catch(e){}
+  try{location.href=LINK;return}catch(e){}
+  toast("请复制链接到浏览器打开");
+}
+
+function copyLink(){
+  var done=false;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(LINK)
+        .then(function(){toast("链接已复制")})
+        .catch(function(){fallbackCopy()});
+      return;
+    }
+  }catch(e){}
+  fallbackCopy();
+  function fallbackCopy(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=LINK; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast("链接已复制");
+    }catch(e2){ toast("请长按链接手动复制"); }
+  }
+}
+
+document.getElementById("stage").addEventListener("click",function(){ next(); });
+
+go(0); play();
+</script>
+</body>
+</html>
