@@ -1,1 +1,1 @@
-# KKY350.github-.io
+# KKY350.github.io
